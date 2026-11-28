@@ -1,0 +1,5 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "shell_language_menu": "{code} — Language: {name}",
+  "shell_language_list": "Language"
+}
