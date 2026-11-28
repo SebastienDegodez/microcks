@@ -5,6 +5,7 @@
   import logo from '@microcks/deep-ink/assets/microcks-logo.svg';
   import { gravatarUrl } from '#lib/admin.js';
   import Can from '#lib/components/auth/Can.svelte';
+  import LanguageSwitcher from '#lib/components/shell/LanguageSwitcher.svelte';
   import { providePermissions } from '#lib/permissions.js';
   import { NAV_ITEMS, activeNav } from '#lib/nav.js';
 
@@ -101,6 +102,7 @@
     <Can action="contract.import">
       <Button variant="primary" icon="download" href="/sources/new">Import a contract</Button>
     </Can>
+    <LanguageSwitcher />
     <ThemeToggle />
     {#if data.session?.user}
       <div class="demo-user" use:dismissOnOutside>

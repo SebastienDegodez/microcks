@@ -99,6 +99,23 @@
   display: flex;
   align-items: center;
 }
+.demo-lang {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.demo-lang-button {
+  font: 600 13px/1 var(--font-ui);
+}
+.demo-lang-menu {
+  min-width: 160px;
+}
+.demo-user-menu-item[aria-checked='true'] {
+  font-weight: 600;
+}
+.demo-user-menu-item[aria-checked='true']::before {
+  content: '✓ ' / '';
+}
 .demo-user-menu {
   position: absolute;
   top: calc(100% + 8px);
