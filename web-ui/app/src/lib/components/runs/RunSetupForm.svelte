@@ -135,7 +135,7 @@
     return b ? `Body /${key ?? name} of ${b.stepId}` : undefined;
   }
   const launchHint = $derived(
-    `${workflow.workflowId} · ${example ? `example ${example}` : 'own inputs'} against ${target === 'mocks' ? 'the mocks' : target === 'implementations' ? 'implementations' : 'mixed targets'}`
+    `${workflow.workflowId} · ${example ? `scenario ${example}` : 'own inputs'} against ${target === 'mocks' ? 'the mocks' : target === 'implementations' ? 'implementations' : 'mixed targets'}`
   );
   const apiBody = $derived({
     inputs: typedInputs(workflow.inputs, inputs),
@@ -184,7 +184,7 @@
     <form class="wfr-card wfr-setup" novalidate aria-labelledby="wfr-setup-h" onsubmit={launch}>
       <div class="wfr-setup-head">
         <h2 id="wfr-setup-h" class="wfr-setup-title">Run workflow</h2>
-        <span class="wfr-muted">Choose what the steps call, fill the inputs or play an example, then run.</span>
+        <span class="wfr-muted">Choose what the steps call, fill the inputs or play a scenario, then run.</span>
       </div>
 
       <div class="wfr-setup-group">
@@ -295,10 +295,10 @@
       <fieldset class="wfr-setup-group">
         <legend class="wfr-legend">Inputs <span class="wfr-legend-note">From the workflow <span class="wfr-mono">inputs</span> schema</span></legend>
         <Field
-          label="Example"
+          label="Scenario"
           class="wfr-field wfr-w-420"
           help={setup.examples.length === 0
-            ? 'No example is recorded for this workflow: enter the inputs.'
+            ? 'No scenario is recorded for this workflow: enter the inputs.'
             : `Recorded in the ArazzoExamples of ${document.title} ${document.version}. Picking one fills the inputs; the run is then judged on it.`}
         >
           {#snippet children(c)}
@@ -344,7 +344,7 @@
             />
           </div>
         {:else if detached && Object.keys(inputs).length > 0}
-          <p class="wfr-note" role="status">This run plays no example, so its expected outputs will not be checked.</p>
+          <p class="wfr-note" role="status">This run plays no scenario, so its expected outputs will not be checked.</p>
         {/if}
       </fieldset>
 
