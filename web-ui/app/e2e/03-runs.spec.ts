@@ -9,6 +9,11 @@ test('a run launched from the form plays the steps on the mocks and shows their 
   await openFromMenu(page, 'Workflows');
   await page.getByRole('link', { name: 'Run readThenReprice' }).click();
   await expect(page.getByText('Each step calls the mocks of its linked API, for example /rest/API+Pastry+-+2.0/2.0.0.')).toBeVisible();
+  // The Workflow choice keeps the workflows of this document only, not those of Order tracking (imported in 02b).
+  const workflowChoice = page.getByRole('combobox', { name: 'Workflow' });
+  await expect(workflowChoice.locator('optgroup')).toHaveCount(1);
+  await expect(workflowChoice.locator('optgroup')).toHaveAttribute('label', 'API Pastry scenarios 1.0.0');
+  await expect(workflowChoice.locator('option')).toHaveText([/^readThenReprice/, /^listThenReadFirst/]);
   await page.getByRole('textbox', { name: /^pastry/ }).fill('Eclair Cafe');
   await page.getByRole('textbox', { name: /^newPrice/ }).fill('2.6');
   await page.getByRole('button', { name: 'Run', exact: true }).click();

@@ -49,6 +49,7 @@
   let summary = $state<HTMLElement>();
 
   const chosen = $derived(setup.examples.find((e) => e.id === example));
+  const sameDocument = $derived(setup.workflows.filter((w) => w.documentId === document.id));
   const detached = $derived(example === '');
   const effectivePer = (name: string): Where => perSource[name] ?? 'mock';
   const usesImplementation = $derived(target === 'implementations' || (target === 'mixed' && Object.values(perSource).includes('implementation')));
@@ -200,14 +201,12 @@
                 if (w) goto(runSetupPath(w.documentId, w.workflowId));
               }}
             >
-              <!-- Two documents can both define placeOrder: the options are grouped by document and keyed by both ids. -->
-              {#each setup.documents.filter((d) => setup.workflows.some((w) => w.documentId === d.id)) as d (d.id)}
-                <optgroup label="{d.title} {d.version}">
-                  {#each setup.workflows.filter((w) => w.documentId === d.id) as w (w.workflowId)}
-                    <option value={`${d.id}/${w.workflowId}`}>{w.workflowId} · {w.steps.length} step{w.steps.length === 1 ? "" : "s"}{w.runnability.runnable ? '' : ' · not runnable'}</option>
-                  {/each}
-                </optgroup>
-              {/each}
+              <!-- Only the workflows of the document being run: another document is another context. -->
+              <optgroup label="{document.title} {document.version}">
+                {#each sameDocument as w (w.workflowId)}
+                  <option value={`${document.id}/${w.workflowId}`}>{w.workflowId} · {w.steps.length} step{w.steps.length === 1 ? "" : "s"}{w.runnability.runnable ? '' : ' · not runnable'}</option>
+                {/each}
+              </optgroup>
             </Select>
           {/snippet}
         </Field>
